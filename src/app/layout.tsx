@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Job Tracker | Professional Application Management',
-  description: 'Track and manage your job applications efficiently and beautifully.',
+  title: 'Pelacak Lamaran Kerja',
+  description: 'Lacak dan kelola lamaran pekerjaan Anda dengan efisien dan mudah.',
 }
 
 export default function RootLayout({
@@ -12,7 +12,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
+    <html lang="id">
       <body>{children}</body>
     </html>
   )

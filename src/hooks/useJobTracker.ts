@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 
-export type JobStatus = 'Applied' | 'Interviewing' | 'Offer' | 'Rejected';
+export type JobStatus = 'Dilamar' | 'Wawancara' | 'Penawaran' | 'Ditolak';
 
 export interface JobApplication {
   id: string;
@@ -53,12 +53,17 @@ export function useJobTracker() {
     setJobs((prev) => prev.filter((job) => job.id !== id));
   };
 
+  const clearAllJobs = () => {
+    setJobs([]);
+    localStorage.removeItem('jobTracker_applications');
+  };
+
   const stats = {
     total: jobs.length,
-    applied: jobs.filter(j => j.status === 'Applied').length,
-    interviewing: jobs.filter(j => j.status === 'Interviewing').length,
-    offer: jobs.filter(j => j.status === 'Offer').length,
-    rejected: jobs.filter(j => j.status === 'Rejected').length,
+    applied: jobs.filter(j => j.status === 'Dilamar').length,
+    interviewing: jobs.filter(j => j.status === 'Wawancara').length,
+    offer: jobs.filter(j => j.status === 'Penawaran').length,
+    rejected: jobs.filter(j => j.status === 'Ditolak').length,
   };
 
   return {
@@ -67,6 +72,7 @@ export function useJobTracker() {
     addJob,
     updateJob,
     deleteJob,
+    clearAllJobs,
     stats,
   };
 }
